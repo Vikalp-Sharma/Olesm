@@ -1,21 +1,39 @@
-MIT License
+Proprietary License — All Rights Reserved (No Copying Permitted)
+Copyright (c) 2026 Vikalp Sharma. All rights reserved.
 
-Copyright (c) 2026 ˢᵉᶻᵒVikalp-Sharma
+This repository, including all source code, algorithms, firmware, scripts,
+models, documentation, visual assets, and associated files (collectively,
+"the Software"), is the exclusive intellectual property of Vikalp Sharma
+("the Author").
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. STRICT NO-COPYING & NO-REDISTRIBUTION POLICY
+   Without explicit prior written permission signed by the Author, you may NOT:
+   a) Copy, clone for redistribution, duplicate, mirror, or republish the
+      Software in whole or in part on any public or private platform, package
+      registry, or repository.
+   b) Modify, fork for distribution, adapt, translate, reverse engineer,
+      decompile, or create derivative works based on the Software.
+   c) Use, bundle, sublicense, sell, rent, lease, or distribute the Software
+      or any portion of it for any commercial or non-commercial third-party
+      purpose.
+   d) Scrape, ingest, or use the Software or its documentation to train
+      machine learning models or automated code synthesis systems.
+   e) Remove, alter, or obscure any copyright, authorship, or license notices.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. LIMITED VIEWING RIGHT ONLY
+   You are permitted solely to view this repository where officially published
+   by the Author for reference, evaluation, or authorized personal execution
+   on your own local machine. No ownership, patent, trademark, or redistribution
+   rights are granted by implication or otherwise.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+   FROM THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+4. CONTACT & LICENSING INQUIRIES
+   Author: Vikalp Sharma
+   GitHub: https://github.com/Vikalp-Sharma/
+   Email:  m4xcyan@gmail.com

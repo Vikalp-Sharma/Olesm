@@ -99,8 +99,6 @@ static const uint8_t SMILEY[1024] = {
 
 /* ── Demo state machine ───────────────────────────────────── */
 int  demoStep    = 0;
-bool fadingUp    = true;
-int  brightness  = 5;
 
 void setup() {
     // No begin() needed — display auto-inits on first use (D4=SDA, D5=SCL)
@@ -177,19 +175,18 @@ void loop() {
             for (int b = 0; b <= 10; b++) {
                 o.brightness(b);
 
-                // Draw fill bar proportional to brightness
+                // Draw fill bar proportional to brightness without double display() flicker
                 o.clear();
                 o.write(10,  0, "Brightness sweep");
                 o.write(10, 16, "Fading 0 -> 10");
-                o.box(5, 30, 122, 45);
                 if (b > 0) {
                     int fillX = 5 + (int)((117.0f * b) / 10);
-                    o.box(5, 30, fillX, 45);
-                    // Fill interior
                     for (int fy = 31; fy < 45; fy++) {
                         o.line(6, fy, fillX - 1, fy);
                     }
-                    o.display();
+                    o.box(5, 30, fillX, 45);
+                } else {
+                    o.box(5, 30, 122, 45);
                 }
                 delay(120);
             }
@@ -203,11 +200,10 @@ void loop() {
 
         /* ── Demo 6: Bitmap from array ──────────────────── */
         case 5:
-            o.arr(SMILEY);                        // Blank bitmap (see above)
+            o.arr(SMILEY);                        // Blit 128x64 bitmap array
             o.write(10,  4, "arr() bitmap");
             o.write(10, 24, "128x64 array");
             o.write(10, 44, "direct blit!");
-            o.display();
             delay(2000);
             break;
     }

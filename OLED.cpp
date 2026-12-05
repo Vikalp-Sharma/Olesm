@@ -187,7 +187,7 @@ void oled::_data(const uint8_t* src, size_t len) {
  *  Pin config & lazy initialisation
  * ============================================================ */
 
-/** Store custom pins and (re)initialise immediately. */
+/** Configure custom pins and (re)initialise immediately. */
 void oled::pin(int sda, int scl) {
     _sda   = sda;
     _scl   = scl;
@@ -195,11 +195,33 @@ void oled::pin(int sda, int scl) {
     _init();
 }
 
+/** Public begin() helper matching documented API. */
+void oled::begin() {
+    if (!_ready) {
+        _init();
+    }
+}
+
 /** Internal init — runs once on first use (or after pin()). */
 void oled::_init() {
+#if defined(ARDUINO_ARCH_RP2040)
+    if (_wireBegun) {
+        Wire.end();
+    }
     Wire.setSDA(_sda);
     Wire.setSCL(_scl);
     Wire.begin();
+#elif defined(ESP32) || defined(ESP8266)
+    if (_wireBegun) {
+        Wire.end();
+    }
+    Wire.begin(_sda, _scl);
+#else
+    if (!_wireBegun) {
+        Wire.begin();
+    }
+#endif
+    _wireBegun = true;
     Wire.setClock(400000);   // Fast mode: 400 kHz
 
     // Send initialisation sequence
@@ -214,10 +236,9 @@ void oled::_init() {
         }
     }
 
-    // Blank the frame buffer and push to display
+    _ready = true;   // mark ready before clear/display
     clear();
     display();
-    _ready = true;   // mark as initialised
 }
 
 /** Erase frame buffer in RAM (does NOT push to display). */
@@ -230,6 +251,7 @@ void oled::clear() {
  * Uses horizontal addressing, so the chip auto-increments X then Y.
  */
 void oled::display() {
+    if (!_ready) _init();
     // Reset pointer to top-left of GDDRAM
     _cmd2(0x21, 0);     // Column address: 0 …
     _cmd(127);           //                … 127
@@ -261,6 +283,7 @@ void oled::raw(int x, int y) {
  *  bit  index =  y % 8
  */
 void oled::pixel(int x, int y, bool on) {
+    if (!_ready) _init();
     if (x < 0 || x >= OLED_WIDTH || y < 0 || y >= OLED_HEIGHT) return;
 
     uint16_t idx = (uint16_t)(y / 8) * OLED_WIDTH + (uint16_t)x;
@@ -275,6 +298,7 @@ void oled::pixel(int x, int y, bool on) {
  * Works for any slope; no floating point required.
  */
 void oled::line(int x0, int y0, int x1, int y1) {
+    if (!_ready) _init();
     int dx =  abs(x1 - x0);
     int dy = -abs(y1 - y0);
     int sx = (x0 < x1) ? 1 : -1;
@@ -330,14 +354,19 @@ void oled::_circlePoints(int cx, int cy, int x, int y) {
  */
 void oled::circle(int cx, int cy, int radius) {
     if (!_ready) _init();
-    if (radius <= 0) return;
+    if (radius < 0) return;
+    if (radius == 0) {
+        pixel(cx, cy, true);
+        display();
+        return;
+    }
 
     int x = 0, y = radius;
     int d = 3 - 2 * radius;   // Initial decision variable
 
     _circlePoints(cx, cy, x, y);
 
-    while (x <= y) {
+    while (x < y) {
         x++;
         if (d < 0) {
             d += 4 * x + 6;
@@ -345,7 +374,9 @@ void oled::circle(int cx, int cy, int radius) {
             d += 4 * (x - y) + 10;
             y--;
         }
-        _circlePoints(cx, cy, x, y);
+        if (x <= y) {
+            _circlePoints(cx, cy, x, y);
+        }
     }
 
     display();
@@ -358,6 +389,7 @@ void oled::circle(int radius) {
 
 /** Map brightness 0–10 → SSD1306 contrast 0–255 and send. */
 void oled::brightness(int level) {
+    if (!_ready) _init();
     if (level < 0)  level = 0;
     if (level > 10) level = 10;
 
@@ -374,6 +406,7 @@ void oled::brightness(int level) {
  *   byte[page * 128 + col], bit0 = topmost row of page.
  */
 void oled::arr(const uint8_t* img) {
+    if (!img) return;
     if (!_ready) _init();
     memcpy(_buf, img, sizeof(_buf));
     display();
@@ -416,10 +449,11 @@ void oled::_drawChar(int x, int y, char c) {
  * Long strings are clipped at the right/bottom edge.
  */
 void oled::write(int x, int y, const char* str) {
+    if (!str) return;
     if (!_ready) _init();
     int curX = x;
     while (*str) {
-        if (curX + CHAR_W > OLED_WIDTH) break;   // No room for more chars
+        if (curX >= OLED_WIDTH) break;   // Off right edge (partial glyphs clipped per-column)
         _drawChar(curX, y, *str);
         curX += CHAR_W;
         str++;
